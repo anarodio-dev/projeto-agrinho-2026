@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocoVerde - Central de Prevenção de Incêndios</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="top-bar-alert" id="topAlert">
+        <span>⚠️ Atenção: Período de estiagem severa detectado na região Centro-Oeste. Evite queimas controladas!</span>
+    </div>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <span class="icon">🔥</span> <strong>Foco</strong>Verde
+            </div>
+            <nav>
+                <a href="#dashboard">Painel de Risco</a>
+                <a href="#comunidade">Rede Comunitária</a>
+                <a href="#diretrizes">Plano de Contingência</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge">Tecnologia contra o fogo</span>
+            <h1>Proteger a produção é preservar o futuro.</h1>
+            <p>Monitore focos de calor, avalie o índice de inflamabilidade climática da sua região e faça parte da rede de proteção integrada do agronegócio sustentável.</p>
+            <a href="#dashboard" class="btn-primary">Ver Painel em Tempo Real</a>
+        </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <h2 class="section-title">Painel de Monitoramento Climático</h2>
+            <p class="section-subtitle">Simule as condições da sua região para calcular a probabilidade de incêndios florestais acidentais.</p>
+
+            <div class="dashboard-grid">
+                <div class="card form-card">
+                    <h3>Simulador Estatístico de Risco</h3>
+                    <form id="riskForm">
+                        <div class="form-group">
+                            <label for="temp">Temperatura Ambiente (°C)</label>
+                            <input type="number" id="temp" min="10" max="50" value="32" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="humidity">Umidade Relativa do Ar (%)</label>
+                            <input type="number" id="humidity" min="0" max="100" value="25" required>
+                            <small>Abaixo de 30% o risco aumenta drasticamente.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="wind">Velocidade do Vento (km/h)</label>
+                            <input type="number" id="wind" min="0" max="120" value="40" required>
+                            <small>Ventos fortes espalham as chamas com velocidade.</small>
+                        </div>
+                        <button type="submit" class="btn-submit">Atualizar Indicadores</button>
+                    </form>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Grau de Inflamabilidade do Bioma</h3>
+                    <div class="chart-box">
+                        <canvas id="gaugeChart"></canvas>
+                    </div>
+                    <div id="riskBadge" class="risk-badge status-high">Calculando...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comunidade" class="community-section">
+        <div class="container">
+            <div class="community-grid">
+                <div class="community-info">
+                    <h2>Rede de Proteção Vizinhos Alertas</h2>
+                    <p>Incêndios não respeitam cercas ou divisões de propriedades. Quando um produtor detecta fumaça, toda a vizinhança corre risco.</p>
+                    <p>O <strong>FocoVerde</strong> conecta fazendas limítrofes para disparar avisos instantâneos via SMS/Web. Use o formulário para simular a criação de uma barreira protetora (aceiros mecânicos cooperativos).</p>
+                    
+                    <div class="live-feed">
+                        <h4>📢 Últimas Atividades Simuladas:</h4>
+                        <ul id="alertFeed">
+                            <li><span class="feed-time">[Há 2h]</span> Fazenda Santa Maria ativou aceiro preventivo na divisa Norte.</li>
+                            <li><span class="feed-time">[Há 5h]</span> Alerta de vento sul forte emitido para a cooperativa local.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card report-card">
+                    <h3>Reportar Fumaça ou Prática de Risco</h3>
+                    <form id="reportForm">
+                        <div class="form-group">
+                            <label for="producer">Nome do Produtor / Propriedade</label>
+                            <input type="text" id="producer" placeholder="Ex: João da Fazenda Progresso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Ocorrência</label>
+                            <select id="type" required>
+                                <option value="fumaça">Fumaça suspeita detectada</option>
+                                <option value="queima">Vizinho realizando queima em dia de vento forte</option>
+                                <option value="aceiro">Solicitação de ajuda para criar aceiro emergencial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="coordinates">Setor da Propriedade (Oeste, Leste, etc)</label>
+                            <input type="text" id="coordinates" placeholder="Ex: Divisa com a BR-163" required>
+                        </div>
+                        <button type="submit" class="btn-alert">Disparar Alerta na Rede</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diretrizes" class="guidelines-section">
+        <div class="container">
+            <h2 class="section-title">Equilíbrio Sustentável: Produção Segura</h2>
+            <p class="section-subtitle">Técnicas agrícolas recomendadas pelo FocoVerde para neutralizar o fogo e proteger a biodiversidade.</p>
+            
+            <div class="cards-grid">
+                <div class="guide-card">
+                    <div class="guide-icon">🚜</div>
+                    <h4>Aceiros Ecológicos</h4>
+                    <p>Mantenha faixas de terra limpas sem vegetação ao redor de reservas florestais e lavouras. Isso cria uma barreira física que impede o fogo de avançar.</p>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-icon">🌳</div>
+                    <h4>Manejo Integrado do Fogo (MIF)</h4>
+                    <p>Substitua as queimadas de limpeza tradicionais por trituração de palhada ou integração lavoura-pecuária, enriquecendo o solo sem emitir gases poluentes.</p>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-icon">💧</div>
+                    <h4>Reserva Estratégica</h4>
+                    <p>Instale tanques de captação de água de chuva próximos às divisas críticas para abastecimento rápido de pulverizadores agrícolas adaptados para combate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 FocoVerde - Agro Forte, Futuro Sustentável. Projeto para Concurso Web.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
